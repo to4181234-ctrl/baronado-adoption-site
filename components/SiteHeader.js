@@ -4,12 +4,14 @@ import {usePathname} from 'next/navigation';
 import {useContext,useEffect,useState} from 'react';
 import {AdminSessionContext} from './AdminSessionContext.js';
 import {useGoCoins} from './GoCoins.js';
+import {SHOW_PUBLIC_MEONGGO} from '../lib/publicSiteFeatures.js';
 export default function SiteHeader({member=null,onLogout=null,onLogin=null}){
  const pathname=usePathname()||'/';
  const adminSession=useContext(AdminSessionContext);
  const coins=useGoCoins();
  const inGo=pathname.startsWith('/go');
  const inAdmin=pathname.startsWith('/admin');
+ const inPublic=!inGo&&!inAdmin;
  const [open,setOpen]=useState(false);
  useEffect(()=>setOpen(false),[pathname]);
  useEffect(()=>{if(!open)return;const prior=document.body.style.overflow;document.body.style.overflow='hidden';const key=e=>{if(e.key==='Escape')setOpen(false);};const back=()=>setOpen(false);window.addEventListener('keydown',key);window.addEventListener('popstate',back);return()=>{document.body.style.overflow=prior;window.removeEventListener('keydown',key);window.removeEventListener('popstate',back);};},[open]);
@@ -27,8 +29,11 @@ export default function SiteHeader({member=null,onLogout=null,onLogin=null}){
   ['/admin/analytics','홈페이지 통계']
  ];
  const adminCurrentPath=pathname.startsWith('/admin/new')||pathname.startsWith('/admin/edit')?'/admin/dogs':pathname;
- const links=inGo?[['/go','내 도감'],['/go/community','모두의 도감'],['/go/guide','게임 안내'],['/','바로나도 홈으로'],['/go/settings','시스템 설정']]:[['/','가족을 찾아요'],['/residents','상주견 소개'],['/go','멍멍GO!']];
- return <header className={'v3-header'+(inGo?' v3-header-go s1-go-header':'')+(inAdmin?' v3-header-admin':'')}>
+ const links=inGo?[['/go','내 도감'],['/go/community','모두의 도감'],['/go/guide','게임 안내'],['/','바로나도 홈으로'],['/go/settings','시스템 설정']]:[
+  ['/','가족을 찾아요'],['/residents','상주견 소개'],
+  ...(!inPublic||SHOW_PUBLIC_MEONGGO?[['/go','멍멍GO!']]:[])
+ ];
+ return <header className={'v3-header'+(inGo?' v3-header-go s1-go-header':'')+(inAdmin?' v3-header-admin':'')+(inPublic?' v3-header-public':'')}>
   <div className="v3-header-inner">
    {inGo?<><Link className="s1-go-brand" href="/go">멍멍GO!</Link><div className="s1-header-actions">{coins?.enabled&&member ? <button type="button" className="s1-coin s3-coin-trigger"
  aria-label={!coins.walletLoaded||coins.loading?'멍코인 조회 중':coins.error?'멍코인 조회 오류 · 이용 내역 다시 보기':`멍코인 ${coins.balance}C 이용 내역 보기`}
