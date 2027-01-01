@@ -244,3 +244,29 @@
  .go-dashboard-metrics{gap:7px}
  .go-dashboard-metric strong{font-size:19px}
 }
+
+
+/* Temporary adoption/resident public header (2027-01-01).
+   Shared SiteHeader used by lists AND dog details. Game/admin routes unaffected. */
+.v3-site.v3-list-site .v3-header-public .v3-header-inner,
+.v3-site.v3-detail-site .v3-header-public .v3-header-inner{
+ display:flex;align-items:center;gap:0;
+}
+.v3-site.v3-list-site .v3-header-public .v3-brand,
+.v3-site.v3-detail-site .v3-header-public .v3-brand{flex:0 0 auto;}
+.v3-site.v3-list-site .v3-header-public .v3-main-nav,
+.v3-site.v3-detail-site .v3-header-public .v3-main-nav{
+ display:flex;align-items:center;justify-content:flex-end;
+ margin-left:auto;margin-right:0;gap:18px;min-width:0;
+}
+.v3-site.v3-list-site .v3-header-public .v3-main-nav a,
+.v3-site.v3-detail-site .v3-header-public .v3-main-nav a,
+.v3-site.v3-list-site .v3-header-public .v3-main-nav a:last-child,
+.v3-site.v3-detail-site .v3-header-public .v3-main-nav a:last-child{
+ font-family:"Gmarket Sans",sans-serif;font-size:11px;
+ font-weight:500;line-height:1.5;letter-spacing:0;white-space:nowrap;
+}
+@media(max-width:360px){
+ .v3-site.v3-list-site .v3-header-public .v3-main-nav,
+ .v3-site.v3-detail-site .v3-header-public .v3-main-nav{gap:12px;}
+}
